@@ -81,9 +81,20 @@ async function buscarCapa(artista, album) {
             const artistaNormalizado =
                 normalizarTexto(artistaBusca)
 
-            // Procura o título exato do álbum
+            // Procura o título e o artista correspondentes
             const resultado = resultados.find(item => {
-                return normalizarTexto(item.title) === albumNormalizado
+
+                const tituloCorreto =
+                    normalizarTexto(item.title) === albumNormalizado
+
+                const nomesArtistas = (item['artist-credit'] || [])
+                    .map(a => a.name || a.artist?.name || '')
+                    .join(' ')
+
+                const artistaCorreto =
+                    normalizarTexto(nomesArtistas).includes(artistaNormalizado)
+
+                return tituloCorreto && artistaCorreto
             })
 
             if (!resultado || !resultado.id) {
@@ -3088,7 +3099,7 @@ async function adicionarProdutos() {
         }
 
 
-       } catch (err) {
+    } catch (err) {
 
         console.error('\n❌ Erro ao cadastrar produtos:')
         console.error(err)
