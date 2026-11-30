@@ -42,6 +42,8 @@ app.use(
 // USUÁRIOS
 app.post('/usuario', usuarioController.cadastrar)
 
+app.post('/admin/primeiro', usuarioController.cadastrarAdmin)
+
 
 // PRODUTOS
 app.get('/produtos', produtoController.listar)
@@ -143,7 +145,7 @@ app.get('/relatorios/estoque', verificarToken, verificarAdmin, relatorioControll
 
 
 // ENTREGAS
-app.post('/entrega', verificarToken, verificarAdmin, entregaController.cadastrar)
+app.post('/entrega', verificarToken, entregaController.cadastrar)
 app.get('/entregas', verificarToken, verificarAdmin, entregaController.listar)
 app.get('/entrega/:id', verificarToken, verificarAdmin, entregaController.consultarPorCod)
 app.put('/entrega/:id', verificarToken, verificarAdmin, entregaController.atualizar)

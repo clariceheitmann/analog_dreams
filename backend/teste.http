@@ -6,7 +6,7 @@
 ### 1. CADASTRO DE USUÁRIOS
 ### ==================================================
 
-### CADASTRAR CLARICE (PÚBLICO)
+### CADASTRAR CLARICE
 # @name cadastrarClarice
 POST {{baseUrl}}/usuario
 Content-Type: application/json
@@ -23,7 +23,9 @@ Content-Type: application/json
     "numero": "100"
 }
 
-### CADASTRAR OLIVER (PÚBLICO)
+###
+
+### CADASTRAR OLIVER
 # @name cadastrarOliver
 POST {{baseUrl}}/usuario
 Content-Type: application/json
@@ -40,7 +42,9 @@ Content-Type: application/json
     "numero": "100"
 }
 
-### CADASTRAR ANA (PÚBLICO)
+###
+
+### CADASTRAR ANA
 # @name cadastrarAna
 POST {{baseUrl}}/usuario
 Content-Type: application/json
@@ -57,25 +61,27 @@ Content-Type: application/json
     "numero": "100"
 }
 
+###
 
 @baseUrl = http://localhost:3000
+
 
 ### ==========================================
 ### CADASTRAR USUÁRIO ADMINISTRADOR
 ### ==========================================
 
-# @name cadastrarClarice
-POST {{baseUrl}}/usuario
+# @name cadastrarAdmin
+POST {{baseUrl}}/admin/primeiro
 Content-Type: application/json
 
 {
     "nome": "Clarice",
     "sobreNome": "Heitmann",
     "idade": 18,
-    "email": "clariceee@email.com",
+    "email": "clarice123@email.com",
     "senha": "123456",
     "telefone": "47999999999",
-    "cpf": "706.262.030-07",
+    "cpf": "456.989.010-58",
     "cep": "01001-000",
     "numero": "100"
 }
@@ -96,13 +102,15 @@ Content-Type: application/json
     "senha": "123456"
 }
 
+###
+
 ### LOGIN DE ADMINISTRADOR
 # @name loginAdmin
 POST {{baseUrl}}/login/admin
 Content-Type: application/json
 
 {
-    "email": "clariceee@email.com",
+    "email": "clarice123@email.com",
     "senha": "123456"
 }
 
@@ -374,8 +382,8 @@ Content-Type: application/json
 {
     "itens": [
         {
-            "produto_id": 38,
-            "quantidade": 2
+            "produto_id": 20,
+            "quantidade": 5
         }
     ]
 }
@@ -457,9 +465,9 @@ Authorization: Bearer {{loginReq.response.body.token}}
 Content-Type: application/json
 
 {
-    "pedido_id": 3,
-    "produto_id": 120,
-    "quantidade": 6
+    "pedido_id": 1,
+    "produto_id": 32,
+    "quantidade": 4
 }
 
 ### LISTAR ITENS DOS PRÓPRIOS PEDIDOS
@@ -532,10 +540,10 @@ Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 {
-    "pedido_id": 3,
-    "endereco": "Rua 320, 24, Itapema - SC",
+    "pedido_id": 4,
+    "endereco": "Condomínio Vento Dourado, 12, Palhoça - SC",
     "codigo_rastreio": "BR1357908642",
-    "status": "AGUARDANDO_ENVIO"
+    "status": "EM_TRANSITO"
 }
 
 ### LISTAR ENTREGAS

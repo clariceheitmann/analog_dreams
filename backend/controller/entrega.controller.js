@@ -21,6 +21,14 @@ const cadastrar = async (req, res) => {
             })
         }
 
+        // Verifica se o pedido pertence ao usuário logado
+        if (req.usuario.tipo !== 'admin' &&
+            Number(pedido.usuario_id) !== Number(req.usuario.id)) {
+            return res.status(403).json({
+                message: 'Você não tem permissão para cadastrar entrega neste pedido!'
+            })
+        }
+
         const entregaExistente = await Entrega.findOne({
             where: {
                 pedido_id: valores.pedido_id
