@@ -122,32 +122,32 @@ const consultarPorNome = async (req, res) => {
 
 
 const atualizar = async (req, res) => {
-    
+
     const id = req.params.id
     const valores = req.body
-    
+
     try {
-        
+
         const categoria = await Categoria.findByPk(id)
-        
+
         if (!categoria) {
             return res.status(404).json({
                 message: 'Categoria não encontrada!'
             })
         }
-        
+
         await Categoria.update(valores, {
             where: {
                 id: id
             }
         })
-        
+
         const atualizada = await Categoria.findByPk(id)
-        
+
         res.status(200).json(atualizada)
-        
+
     } catch (err) {
-        
+
         console.error('Erro ao atualizar categoria!', err)
 
         res.status(500).json({

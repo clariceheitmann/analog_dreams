@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 const token = localStorage.getItem('token')
 
@@ -7,13 +6,11 @@ const codigo = document.getElementById('codigo')
 const quantidade = document.getElementById('quantidade')
 const mensagem = document.getElementById('mensagem')
 
-// Verifica o login
 if (!token) {
     alert('Faça login para continuar!')
     window.location.href = '../../html/login.html'
 } else {
 
-    // Atualiza o item
     form.addEventListener('submit', async (e) => {
 
         e.preventDefault()

@@ -1,4 +1,3 @@
-
 const btnExcluir = document.getElementById('btnExcluir')
 const mensagem = document.getElementById('mensagem')
 

@@ -6,13 +6,11 @@ const estoque = document.getElementById('estoque_id')
 const quantidade = document.getElementById('quantidade')
 const mensagem = document.getElementById('mensagem')
 
-// Verifica o login
 if (!token) {
     alert('Faça login para continuar!')
     window.location.href = '../../html/login.html'
 }
 
-// Carrega os estoques existentes
 async function carregarEstoque() {
 
     try {
@@ -51,7 +49,6 @@ async function carregarEstoque() {
 
 }
 
-// Atualiza a quantidade
 formulario.addEventListener('submit', async (event) => {
 
     event.preventDefault()

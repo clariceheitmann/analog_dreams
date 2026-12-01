@@ -42,7 +42,7 @@ const cadastrar = async (req, res) => {
 
     try {
 
-       const pedido = await buscarPedidoPermitido(req, pedido_id)
+        const pedido = await buscarPedidoPermitido(req, pedido_id)
 
         if (!pedido) {
 
@@ -111,7 +111,6 @@ const listar = async (req, res) => {
 
     try {
 
-        // Administrador pode listar todos os itens
         if (req.usuario.tipo === 'admin') {
 
             const itens = await ItemPedido.findAll()
@@ -119,7 +118,6 @@ const listar = async (req, res) => {
             return res.status(200).json(itens)
         }
 
-        // Cliente busca somente seus pedidos
         const pedidos = await Pedido.findAll({
             where: {
                 usuario_id: req.usuario.id
@@ -131,10 +129,10 @@ const listar = async (req, res) => {
 
         const itens = await ItemPedido.findAll({
             where: {
-    pedido_id: {
-        [Op.in]: idsPedidos
-    }
-}
+                pedido_id: {
+                    [Op.in]: idsPedidos
+                }
+            }
         })
 
         res.status(200).json(itens)
@@ -158,19 +156,19 @@ const consultarPorCod = async (req, res) => {
 
         const item = await ItemPedido.findByPk(id)
 
-if (!item) {
-    return res.status(404).json({
-        message: 'Item do pedido não encontrado!'
-    })
-}
+        if (!item) {
+            return res.status(404).json({
+                message: 'Item do pedido não encontrado!'
+            })
+        }
 
-const pedido = await buscarPedidoPermitido(req, item.pedido_id)
+        const pedido = await buscarPedidoPermitido(req, item.pedido_id)
 
-if (!pedido) {
-    return res.status(404).json({
-        message: 'Item do pedido não encontrado!'
-    })
-}
+        if (!pedido) {
+            return res.status(404).json({
+                message: 'Item do pedido não encontrado!'
+            })
+        }
 
         res.status(200).json(item)
 
@@ -183,7 +181,6 @@ if (!pedido) {
         })
     }
 }
-
 
 
 
@@ -249,7 +246,6 @@ const atualizar = async (req, res) => {
 
 
 
-
 const excluir = async (req, res) => {
 
     const id = req.params.id
@@ -300,7 +296,6 @@ const excluir = async (req, res) => {
         })
     }
 }
-
 
 
 module.exports = {

@@ -4,20 +4,14 @@ const Categoria = require('./models/Categoria')
 const Produto = require('./models/Produto')
 const Estoque = require('./models/Estoque')
 
-// Carrega os relacionamentos
 require('./models/rel')
 
-// Carrega descrições e configurações das capas
 const {
     obterDescricao,
     obterArtistaParaCapa,
     obterCapaManual
 } = require('./catalogoDetalhes')
 
-
-// ======================================================
-// FUNÇÕES AUXILIARES
-// ======================================================
 
 function normalizarTexto(texto) {
     return texto
@@ -34,9 +28,6 @@ function esperar(ms) {
     return new Promise(resolve => setTimeout(resolve, ms))
 }
 
-// ======================================================
-// BUSCAR CAPA AUTOMATICAMENTE
-// ======================================================
 
 async function buscarCapa(artista, album) {
 
@@ -81,7 +72,6 @@ async function buscarCapa(artista, album) {
             const artistaNormalizado =
                 normalizarTexto(artistaBusca)
 
-            // Procura o título e o artista correspondentes
             const resultado = resultados.find(item => {
 
                 const tituloCorreto =
@@ -104,7 +94,6 @@ async function buscarCapa(artista, album) {
                 continue
             }
 
-            // Confere o artista quando o resultado disponibiliza essa informação
             if (resultado['artist-credit']) {
 
                 const nomesArtistas =
@@ -125,7 +114,6 @@ async function buscarCapa(artista, album) {
                 }
             }
 
-            // Retorna o endereço da capa encontrada
             return `https://coverartarchive.org/release-group/${resultado.id}/front-500`
         }
 
@@ -136,7 +124,6 @@ async function buscarCapa(artista, album) {
         }
     }
 
-    // Nenhuma correspondência adequada foi encontrada
     return null
 }
 
@@ -2703,10 +2690,6 @@ const produtos = [
 ]
 
 
-// ======================================================
-// FUNÇÃO PRINCIPAL
-// ======================================================
-
 async function adicionarProdutos() {
 
     try {
@@ -2718,11 +2701,6 @@ async function adicionarProdutos() {
         await conn.authenticate()
 
         await conn.sync()
-
-
-        // ==================================================
-        // CATEGORIAS
-        // ==================================================
 
         const nomesCategorias = [
             'Rock',
@@ -2749,22 +2727,12 @@ async function adicionarProdutos() {
             )
         }
 
-
-        // ==================================================
-        // CONTADORES
-        // ==================================================
-
         let adicionados = 0
         let atualizados = 0
         let existentes = 0
         let estoquesCriados = 0
         let capasEncontradas = 0
         let capasNaoEncontradas = 0
-
-
-        // ==================================================
-        // PRODUTOS
-        // ==================================================
 
         for (const item of produtos) {
 
@@ -2780,11 +2748,6 @@ async function adicionarProdutos() {
                 continue
             }
 
-
-            // ==============================================
-            // VERIFICA SE O PRODUTO JÁ EXISTE
-            // ==============================================
-
             const existente =
                 await Produto.findOne({
                     where: {
@@ -2792,11 +2755,6 @@ async function adicionarProdutos() {
                         album: item.album
                     }
                 })
-
-
-            // ==============================================
-            // SE JÁ EXISTE
-            // ==============================================
 
             if (existente) {
 
@@ -2806,22 +2764,11 @@ async function adicionarProdutos() {
                     `\n🔄 Atualizando: ${item.artista} - ${item.album}`
                 )
 
-
-                // ------------------------------------------
-                // DESCRIÇÃO
-                // ------------------------------------------
-
                 const descricao =
                     obterDescricao(
                         item.artista,
                         item.album
                     )
-
-
-                // ------------------------------------------
-                // CAPA
-                // ------------------------------------------
-
 
                 let imagem = obterCapaManual(
                     item.artista,
@@ -2834,7 +2781,6 @@ async function adicionarProdutos() {
 
                 } else {
 
-                    // Mantém a imagem que já está salva no banco
                     imagem = existente.imagem
 
                     if (!imagem) {
@@ -2867,10 +2813,6 @@ async function adicionarProdutos() {
                     }
                 }
 
-                // ------------------------------------------
-                // ATUALIZA PRODUTO
-                // ------------------------------------------
-
                 const dadosAtualizacao = {
 
                     descricao: descricao,
@@ -2881,7 +2823,6 @@ async function adicionarProdutos() {
 
                 }
 
-                // Atualiza formato e preço somente dos produtos selecionados para cassete
                 if (item.formato === 'CASSETE') {
                     dadosAtualizacao.formato = item.formato
                     dadosAtualizacao.preco = item.preco
@@ -2890,11 +2831,6 @@ async function adicionarProdutos() {
                 await existente.update(dadosAtualizacao)
 
                 atualizados++
-
-
-                // ------------------------------------------
-                // ESTOQUE
-                // ------------------------------------------
 
                 const estoqueExistente =
                     await Estoque.findOne({
@@ -2926,30 +2862,15 @@ async function adicionarProdutos() {
                 continue
             }
 
-
-            // ==============================================
-            // NOVO PRODUTO
-            // ==============================================
-
             console.log(
                 `\n➕ Adicionando: ${item.artista} - ${item.album}`
             )
-
-
-            // ------------------------------------------
-            // DESCRIÇÃO
-            // ------------------------------------------
 
             const descricao =
                 obterDescricao(
                     item.artista,
                     item.album
                 )
-
-
-            // ------------------------------------------
-            // CAPA
-            // ------------------------------------------
 
             let imagem =
                 obterCapaManual(
@@ -2997,11 +2918,6 @@ async function adicionarProdutos() {
 
             await esperar(1100)
 
-
-            // ------------------------------------------
-            // CRIA PRODUTO
-            // ------------------------------------------
-
             const produto =
                 await Produto.create({
 
@@ -3033,11 +2949,6 @@ async function adicionarProdutos() {
                 `   ✅ Produto criado (ID ${produto.id})`
             )
 
-
-            // ------------------------------------------
-            // CRIA ESTOQUE
-            // ------------------------------------------
-
             await Estoque.create({
 
                 produto_id: produto.id,
@@ -3052,11 +2963,6 @@ async function adicionarProdutos() {
                 `   📦 Estoque: ${item.estoque}`
             )
         }
-
-
-        // ==================================================
-        // RESUMO
-        // ==================================================
 
         console.log('\n')
         console.log('========================================')

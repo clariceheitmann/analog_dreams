@@ -1,12 +1,7 @@
-
 const Pedido = require('../models/Pedido')
 const ItemPedido = require('../models/ItemPedido')
 const Produto = require('../models/Produto')
 const Estoque = require('../models/Estoque')
-
-// ======================================================
-// RELATÓRIO DE VENDAS
-// ======================================================
 
 const vendas = async (req, res) => {
 
@@ -71,10 +66,6 @@ const vendas = async (req, res) => {
 
 }
 
-
-// ======================================================
-// RELATÓRIO DE ESTOQUE
-// ======================================================
 
 const estoque = async (req, res) => {
 

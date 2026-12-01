@@ -123,13 +123,13 @@ const cadastrar = async (req, res) => {
 
 const listar = async (req, res) => {
     try {
-        // Busca somente os pedidos do usuário autenticado
+
         const pedidos = await Pedido.findAll({
-    ...(req.usuario.tipo !== 'admin' && {
-        where: {
-            usuario_id: req.usuario.id
-        }
-    }),
+            ...(req.usuario.tipo !== 'admin' && {
+                where: {
+                    usuario_id: req.usuario.id
+                }
+            }),
             include: [
                 {
                     model: ItemPedido,
@@ -158,7 +158,6 @@ const listar = async (req, res) => {
 }
 
 
-
 const consultarPorCod = async (req, res) => {
 
     const id = req.params.id
@@ -166,13 +165,13 @@ const consultarPorCod = async (req, res) => {
     try {
 
         const pedido = await Pedido.findOne({
-    where: {
-        id: id,
-        ...(req.usuario.tipo !== 'admin' && {
-            usuario_id: req.usuario.id
+            where: {
+                id: id,
+                ...(req.usuario.tipo !== 'admin' && {
+                    usuario_id: req.usuario.id
+                })
+            }
         })
-    }
-})
 
         if (!pedido) {
             return res.status(404).json({
@@ -215,7 +214,6 @@ const atualizar = async (req, res) => {
             })
         }
 
-        // Cliente só pode cancelar pedidos não pagos
         if (req.usuario.tipo !== 'admin') {
 
             if (status !== 'CANCELADO') {
@@ -325,7 +323,6 @@ const excluir = async (req, res) => {
             })
         }
 
-        // Cliente não pode excluir pedidos pagos
         if (
             req.usuario.tipo !== 'admin' &&
             pedido.status === 'PAGO'

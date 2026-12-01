@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 const token = localStorage.getItem('token')
 
@@ -7,7 +6,6 @@ if (!token) {
     window.location.href = '../../html/login.html'
 }
 
-// Carregar categorias
 async function carregarCategorias() {
     const select = document.getElementById('categoria_id')
 

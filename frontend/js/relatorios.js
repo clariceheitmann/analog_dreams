@@ -1,12 +1,5 @@
-
 const baseUrl = 'http://localhost:3000'
-
 const token = localStorage.getItem('token')
-
-
-// ======================================================
-// VERIFICAR LOGIN
-// ======================================================
 
 if (!token) {
 
@@ -17,17 +10,9 @@ if (!token) {
 }
 
 
-// ======================================================
-// CONFIGURAÇÃO DOS GRÁFICOS
-// ======================================================
-
 let graficoVendas = null
 let graficoEstoque = null
 
-
-// ======================================================
-// RELATÓRIO DE VENDAS
-// ======================================================
 
 async function carregarVendas() {
 
@@ -47,8 +32,6 @@ async function carregarVendas() {
         if (!resposta.ok) {
             throw new Error(dados.message || 'Erro ao carregar vendas.')
         }
-
-        // Agrupar vendas por data
 
         const vendasPorData = {}
 
@@ -133,10 +116,6 @@ async function carregarVendas() {
 }
 
 
-// ======================================================
-// RELATÓRIO DE ESTOQUE
-// ======================================================
-
 async function carregarEstoque() {
 
     try {
@@ -172,7 +151,7 @@ async function carregarEstoque() {
             <p>Produtos cadastrados: ${dados.length}</p>
         `
 
-                const contexto = document
+        const contexto = document
             .getElementById('graficoEstoque')
             .getContext('2d')
 
@@ -180,7 +159,6 @@ async function carregarEstoque() {
             graficoEstoque.destroy()
         }
 
-        // Aumentar a altura conforme a quantidade de produtos
         const alturaGrafico = Math.max(400, dados.length * 35)
 
         document.getElementById('graficoEstoque').parentElement.style.height =
@@ -245,10 +223,6 @@ async function carregarEstoque() {
 
 }
 
-
-// ======================================================
-// INICIAR RELATÓRIOS
-// ======================================================
 
 if (token) {
     carregarVendas()

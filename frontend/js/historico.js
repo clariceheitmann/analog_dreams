@@ -1,9 +1,7 @@
-
 const baseUrl = 'http://localhost:3000'
 const token = localStorage.getItem('token')
 const listaPedidos = document.getElementById('listaPedidos')
 
-// Verifica se o usuário está logado
 if (!token) {
     alert('Você precisa fazer login para ver seus pedidos!')
     window.location.href = 'login.html'
@@ -29,7 +27,6 @@ async function carregarPedidos() {
             return
         }
 
-        // A rota retorna diretamente a lista de pedidos
         const pedidos = Array.isArray(dados) ? dados : dados.pedidos
 
         if (!pedidos || pedidos.length === 0) {
@@ -47,7 +44,6 @@ async function carregarPedidos() {
             const data = new Date(pedido.data_pedido)
             const dataFormatada = data.toLocaleDateString('pt-BR')
 
-            // Itens associados ao pedido
             let htmlItens = ''
 
             if (pedido.itens && pedido.itens.length > 0) {

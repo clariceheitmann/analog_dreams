@@ -1,15 +1,9 @@
-
 const resumoCheckout = document.getElementById('resumoCheckout')
 const formulario = document.getElementById('formCheckout')
 
 const carrinho = JSON.parse(localStorage.getItem('carrinho')) || []
-
 const baseUrl = 'http://localhost:3000'
 
-
-// ======================================================
-// VERIFICAR CARRINHO
-// ======================================================
 
 if (carrinho.length === 0) {
 
@@ -25,10 +19,6 @@ if (carrinho.length === 0) {
 
 }
 
-
-// ======================================================
-// MOSTRAR RESUMO DO PEDIDO
-// ======================================================
 
 function mostrarResumo() {
 
@@ -68,10 +58,6 @@ function mostrarResumo() {
 mostrarResumo()
 
 
-// ======================================================
-// LER RESPOSTA DA API
-// ======================================================
-
 async function lerResposta(resposta) {
 
     try {
@@ -82,10 +68,6 @@ async function lerResposta(resposta) {
 
 }
 
-
-// ======================================================
-// FINALIZAR COMPRA
-// ======================================================
 
 formulario.addEventListener('submit', async (event) => {
 
@@ -108,23 +90,13 @@ formulario.addEventListener('submit', async (event) => {
 
     }
 
-
-    // Pegar os campos do HTML
-
     const cep = document.getElementById('cep').value.trim()
     const rua = document.getElementById('rua').value.trim()
     const numero = document.getElementById('numero').value.trim()
 
-
-    // Juntar os campos em um endereço completo
-
     const endereco = `${rua}, ${numero}, CEP: ${cep}`
 
     try {
-
-        // ==============================================
-        // CADASTRAR PEDIDO
-        // ==============================================
 
         const respostaPedido = await fetch(`${baseUrl}/pedido`, {
 
@@ -156,11 +128,6 @@ formulario.addEventListener('submit', async (event) => {
 
         const pedidoId = dadosPedido.pedido.id
 
-
-        // ==============================================
-        // CADASTRAR ENTREGA
-        // ==============================================
-
         const respostaEntrega = await fetch(`${baseUrl}/entrega`, {
 
             method: 'POST',
@@ -190,11 +157,6 @@ formulario.addEventListener('submit', async (event) => {
 
         }
 
-
-        // ==============================================
-        // FINALIZAR PEDIDO
-        // ==============================================
-
         const respostaFinalizar = await fetch(
             `${baseUrl}/pedido/${pedidoId}/finalizar`,
             {
@@ -217,11 +179,6 @@ formulario.addEventListener('submit', async (event) => {
             return
 
         }
-
-
-        // ==============================================
-        // LIMPAR CARRINHO
-        // ==============================================
 
         localStorage.removeItem('carrinho')
 

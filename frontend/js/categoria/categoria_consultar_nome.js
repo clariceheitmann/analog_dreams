@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 
 const formulario = document.getElementById('formConsulta')
@@ -24,15 +23,15 @@ formulario.addEventListener('submit', async (event) => {
 
         mensagem.textContent = 'Categoria encontrada!'
 
-        ;[
-            ['Código', dados.id],
-            ['Nome', dados.nome],
-            ['Descrição', dados.descricao]
-        ].forEach(([campo, valor]) => {
-            const paragrafo = document.createElement('p')
-            paragrafo.textContent = `${campo}: ${valor ?? ''}`
-            resultado.appendChild(paragrafo)
-        })
+            ;[
+                ['Código', dados.id],
+                ['Nome', dados.nome],
+                ['Descrição', dados.descricao]
+            ].forEach(([campo, valor]) => {
+                const paragrafo = document.createElement('p')
+                paragrafo.textContent = `${campo}: ${valor ?? ''}`
+                resultado.appendChild(paragrafo)
+            })
 
     } catch (erro) {
         console.error('Erro ao consultar categoria:', erro)

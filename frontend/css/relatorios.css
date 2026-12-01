@@ -1,4 +1,3 @@
-
 body {
     font-family: Georgia, serif;
     background: #F7EAD0;
@@ -45,7 +44,7 @@ body {
     margin-bottom: 10px;
 }
 
-.area-relatorio > p {
+.area-relatorio>p {
     color: #80634C;
     margin-bottom: 25px;
 }

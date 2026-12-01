@@ -56,7 +56,6 @@ function aumentarQuantidade(id) {
 
     if (!produto) return
 
-    // Busca o produto original carregado pela API
     const produtoOriginal = JSON.parse(
         localStorage.getItem('produtos')
     ) || []

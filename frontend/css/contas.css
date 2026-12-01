@@ -1,4 +1,3 @@
-
 /* ===== CONFIGURAÇÕES GERAIS ===== */
 
 body {
@@ -25,7 +24,7 @@ main h1::after {
     color: #D9362B;
 }
 
-main > p {
+main>p {
     text-align: center;
     color: #80634C;
     margin-bottom: 30px;

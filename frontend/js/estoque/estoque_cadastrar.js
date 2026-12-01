@@ -6,22 +6,20 @@ const produto = document.getElementById('produto_id')
 const quantidade = document.getElementById('quantidade')
 const mensagem = document.getElementById('mensagem')
 
-// Verifica o login
 if (!token) {
     alert('Faça login para continuar!')
     window.location.href = '../../html/login.html'
 }
 
-// Carrega os produtos disponíveis
 async function carregarProdutos() {
 
     try {
 
         const resposta = await fetch(`${baseUrl}/produtos`, {
-    headers: {
-        'Authorization': `Bearer ${token}`
-    }
-})
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        })
         const produtos = await resposta.json()
 
         if (!resposta.ok) {
@@ -51,7 +49,6 @@ async function carregarProdutos() {
     }
 }
 
-// Cadastra o estoque
 formulario.addEventListener('submit', async (event) => {
 
     event.preventDefault()

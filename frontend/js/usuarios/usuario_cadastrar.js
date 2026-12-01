@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 const formulario = document.getElementById('formCadastro')
 const mensagem = document.getElementById('mensagem')

@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 const token = localStorage.getItem('token')
 
@@ -6,13 +5,11 @@ const estoque_id = document.getElementById('estoque_id')
 const btnExcluir = document.getElementById('btnExcluir')
 const mensagem = document.getElementById('mensagem')
 
-// Verifica o login
 if (!token) {
     alert('Faça login para continuar!')
     window.location.href = '../../html/login.html'
 }
 
-// Carrega os estoques
 async function carregarEstoque() {
 
     try {
@@ -50,7 +47,6 @@ async function carregarEstoque() {
 
 }
 
-// Exclui o estoque selecionado
 async function excluirEstoque() {
 
     const id = estoque_id.value

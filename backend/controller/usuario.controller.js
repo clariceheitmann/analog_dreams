@@ -6,6 +6,7 @@ const verificarPermissao = (req, id) => {
         Number(req.usuario.id) === Number(id)
 }
 
+
 const prepararValoresAtualizacao = async (req) => {
 
     const camposPermitidos = [
@@ -31,12 +32,10 @@ const prepararValoresAtualizacao = async (req) => {
         }
     })
 
-    // A senha sempre será criptografada antes de ser salva
     if (req.body.senha) {
         valores.senha = await bcrypt.hash(req.body.senha, 10)
     }
 
-    // Somente administradores podem alterar o tipo da conta
     if (req.usuario.tipo === 'admin' && req.body.tipo !== undefined) {
         if (['admin', 'usuario'].includes(req.body.tipo)) {
             valores.tipo = req.body.tipo
@@ -46,10 +45,11 @@ const prepararValoresAtualizacao = async (req) => {
     return valores
 }
 
+
 const cadastrar = async (req, res) => {
 
     const valores = req.body
-    
+
     console.log('CPF recebido:', valores.cpf)
 
     try {
@@ -74,10 +74,10 @@ const cadastrar = async (req, res) => {
 
 
         if (!validarCPF(cpfLimpo)) {
-    return res.status(400).json({
-        message: 'CPF inválido!'
-    })
-}
+            return res.status(400).json({
+                message: 'CPF inválido!'
+            })
+        }
 
 
         const emailExiste = await Usuario.findOne({
@@ -96,10 +96,10 @@ const cadastrar = async (req, res) => {
 
 
         const cpfExiste = await Usuario.findOne({
-    where: {
-        cpf: cpfLimpo
-    }
-})
+            where: {
+                cpf: cpfLimpo
+            }
+        })
 
         if (cpfExiste) {
 
@@ -260,13 +260,12 @@ const cadastrarAdmin = async (req, res) => {
 }
 
 
-
 const listar = async (req, res) => {
 
     try {
         const dados = await Usuario.findAll({
-        attributes: { exclude: ['senha'] }
-    })
+            attributes: { exclude: ['senha'] }
+        })
 
         res.status(200).json(dados)
 
@@ -280,23 +279,20 @@ const listar = async (req, res) => {
 }
 
 
-
 const consultarPorCod = async (req, res) => {
     const id = Number(req.params.id)
 
     if (!verificarPermissao(req, id)) {
-    return res.status(403).json({
-        message: 'Você não tem permissão para acessar este usuário!'
-    })
-}
+        return res.status(403).json({
+            message: 'Você não tem permissão para acessar este usuário!'
+        })
+    }
 
     try {
-        // Busca o usuário pelo código, sem retornar a senha
         const dados = await Usuario.findByPk(id, {
             attributes: { exclude: ['senha'] }
         })
 
-        // Verifica se o usuário existe
         if (!dados) {
             return res.status(404).json({
                 message: 'Usuário não encontrado!'
@@ -313,9 +309,6 @@ const consultarPorCod = async (req, res) => {
         })
     }
 }
-
-
-
 
 
 const consultarPorNome = async (req, res) => {
@@ -356,17 +349,15 @@ const consultarPorNome = async (req, res) => {
 }
 
 
-
-
 const excluir = async (req, res) => {
 
     const id = req.params.id
 
     if (!verificarPermissao(req, id)) {
-    return res.status(403).json({
-        message: 'Você não tem permissão para acessar este usuário!'
-    })
-}
+        return res.status(403).json({
+            message: 'Você não tem permissão para acessar este usuário!'
+        })
+    }
 
     try {
         const dados = await Usuario.findByPk(id)
@@ -397,18 +388,16 @@ const excluir = async (req, res) => {
 }
 
 
-
 const atualizar = async (req, res) => {
     const id = Number(req.params.id)
 
     if (!verificarPermissao(req, id)) {
-    return res.status(403).json({
-        message: 'Você não tem permissão para acessar este usuário!'
-    })
-}
+        return res.status(403).json({
+            message: 'Você não tem permissão para acessar este usuário!'
+        })
+    }
 
     try {
-        // Procura o usuário que será atualizado
         const dados = await Usuario.findByPk(id)
 
         if (!dados) {
@@ -421,7 +410,6 @@ const atualizar = async (req, res) => {
 
         await dados.update(valores)
 
-        // Não envia a senha na resposta
         const usuarioAtualizado = await Usuario.findByPk(id, {
             attributes: { exclude: ['senha'] }
         })
@@ -438,16 +426,14 @@ const atualizar = async (req, res) => {
 }
 
 
-
-
 const atualizarParcial = async (req, res) => {
     const id = Number(req.params.id)
 
     if (!verificarPermissao(req, id)) {
-    return res.status(403).json({
-        message: 'Você não tem permissão para acessar este usuário!'
-    })
-}
+        return res.status(403).json({
+            message: 'Você não tem permissão para acessar este usuário!'
+        })
+    }
 
     try {
         const dados = await Usuario.findByPk(id)
@@ -462,7 +448,6 @@ const atualizarParcial = async (req, res) => {
 
         await dados.update(valores)
 
-        // Retorna os dados sem a senha
         const usuarioAtualizado = await Usuario.findByPk(id, {
             attributes: { exclude: ['senha'] }
         })
@@ -525,6 +510,7 @@ const validarCPF = (cpf) => {
 
     return true
 }
+
 
 const buscarCEP = async (cep) => {
 

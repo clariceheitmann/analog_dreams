@@ -1,4 +1,3 @@
-
 const form = document.getElementById('formEntrega')
 const mensagem = document.getElementById('mensagem')
 

@@ -86,6 +86,7 @@ const login = async (req, res) => {
 
 }
 
+
 const loginAdmin = async (req, res) => {
 
     const { email, senha } = req.body
@@ -156,6 +157,7 @@ const loginAdmin = async (req, res) => {
 
     }
 }
+
 
 module.exports = {
     login,

@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 
 const btnListar = document.getElementById('btnListar')
@@ -29,15 +28,15 @@ async function listarCategorias() {
         dados.forEach(categoria => {
             const linha = document.createElement('tr')
 
-            ;[
-                categoria.id,
-                categoria.nome,
-                categoria.descricao
-            ].forEach(valor => {
-                const celula = document.createElement('td')
-                celula.textContent = valor ?? ''
-                linha.appendChild(celula)
-            })
+                ;[
+                    categoria.id,
+                    categoria.nome,
+                    categoria.descricao
+                ].forEach(valor => {
+                    const celula = document.createElement('td')
+                    celula.textContent = valor ?? ''
+                    linha.appendChild(celula)
+                })
 
             tabela.appendChild(linha)
         })

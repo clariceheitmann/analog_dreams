@@ -6,7 +6,6 @@ const Pedido = require("./Pedido");
 const ItemPedido = require("./ItemPedido");
 const Entrega = require("./Entrega");
 
-// Usuario → Pedido
 Usuario.hasMany(Pedido, {
     foreignKey: "usuario_id",
     as: "pedidos"
@@ -18,7 +17,6 @@ Pedido.belongsTo(Usuario, {
 })
 
 
-// Categoria → Produto
 Categoria.hasMany(Produto, {
     foreignKey: "categoria_id",
     as: "produtos"
@@ -30,7 +28,6 @@ Produto.belongsTo(Categoria, {
 })
 
 
-// Produto → Estoque
 Produto.hasOne(Estoque, {
     foreignKey: "produto_id",
     as: "estoque"
@@ -42,7 +39,6 @@ Estoque.belongsTo(Produto, {
 })
 
 
-// Pedido → ItemPedido
 Pedido.hasMany(ItemPedido, {
     foreignKey: "pedido_id",
     as: "itens"
@@ -54,7 +50,6 @@ ItemPedido.belongsTo(Pedido, {
 })
 
 
-// Produto → ItemPedido
 Produto.hasMany(ItemPedido, {
     foreignKey: "produto_id",
     as: "itens_pedido"
@@ -66,7 +61,6 @@ ItemPedido.belongsTo(Produto, {
 })
 
 
-// Pedido → Entrega
 Pedido.hasOne(Entrega, {
     foreignKey: "pedido_id",
     as: "entrega"

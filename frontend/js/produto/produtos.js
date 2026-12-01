@@ -4,7 +4,6 @@ const baseUrl = 'http://localhost:3000'
 
 let produtosEncontrados = []
 
-// Verifica se existe um formato selecionado pela página inicial
 function aplicarFiltroDaURL() {
 
     const parametros = new URLSearchParams(window.location.search)
@@ -16,10 +15,6 @@ function aplicarFiltroDaURL() {
 
 }
 
-
-// ======================================================
-// CARREGAR PRODUTOS
-// ======================================================
 
 async function carregarProdutos() {
 
@@ -66,11 +61,6 @@ async function carregarProdutos() {
 }
 
 
-// ======================================================
-// MOSTRAR PRODUTOS
-// ======================================================
-
-
 function mostrarProdutos() {
 
     listaProdutos.innerHTML = ''
@@ -79,7 +69,6 @@ function mostrarProdutos() {
 
     const grupos = new Map()
 
-    // Separa os produtos por gênero
     produtosEncontrados.forEach(produto => {
 
         const genero = produto.categoria
@@ -94,7 +83,6 @@ function mostrarProdutos() {
 
     })
 
-    // Cria os atalhos dos gêneros
     listaGeneros.innerHTML = ''
 
     let numero = 0
@@ -118,7 +106,6 @@ function mostrarProdutos() {
 
     })
 
-    // Mostra uma mensagem se não houver produtos
     if (grupos.size === 0) {
 
         listaProdutos.innerHTML = `
@@ -130,7 +117,6 @@ function mostrarProdutos() {
         return
     }
 
-    // Cria uma seção para cada gênero
     grupos.forEach((produtos, genero) => {
 
         const id = genero
@@ -249,10 +235,6 @@ function mostrarProdutos() {
 }
 
 
-// ======================================================
-// QUANDO A CAPA NÃO CARREGA
-// ======================================================
-
 function mostrarCapaIndisponivel(imagem) {
 
     const container =
@@ -271,26 +253,19 @@ function mostrarCapaIndisponivel(imagem) {
 }
 
 
-// ======================================================
-// ABRIR DETALHES DO PRODUTO
-// ======================================================
-
 function abrirDetalhes(produto) {
 
     const modal = document.getElementById('modalProduto')
     const detalhes = document.getElementById('detalhesProduto')
 
-    // Verifica a categoria do produto
     const categoria = produto.categoria
         ? produto.categoria.nome
         : 'Categoria não informada'
 
-    // Verifica o estoque disponível
     const estoque = produto.estoque
         ? produto.estoque.quantidade
         : 0
 
-    // Prepara a imagem do produto
     let imagemHTML
 
     if (produto.imagem) {
@@ -328,7 +303,6 @@ function abrirDetalhes(produto) {
         `
     }
 
-    // Monta as informações completas do álbum
     detalhes.innerHTML = `
         <div class="detalhes-conteudo">
 
@@ -382,10 +356,8 @@ function abrirDetalhes(produto) {
         </div>
     `
 
-    // Abre o modal
     modal.style.display = 'flex'
 
-    // Permite adicionar o produto ao carrinho sem fechar o modal
     const botaoCarrinho = document.getElementById(
         'btnAdicionarCarrinho'
     )
@@ -396,11 +368,6 @@ function abrirDetalhes(produto) {
     })
 }
 
-
-// ======================================================
-// FECHAR DETALHES DO PRODUTO
-// ======================================================
-
 function fecharModal() {
 
     const modal = document.getElementById('modalProduto')
@@ -408,7 +375,6 @@ function fecharModal() {
     modal.style.display = 'none'
 }
 
-// Fecha o modal ao clicar fora do conteúdo
 document.getElementById('modalProduto').addEventListener(
     'click',
     function (evento) {
@@ -420,7 +386,6 @@ document.getElementById('modalProduto').addEventListener(
     }
 )
 
-// Fecha o modal ao pressionar Esc
 document.addEventListener('keydown', function (evento) {
 
     if (evento.key === 'Escape') {
@@ -428,11 +393,6 @@ document.addEventListener('keydown', function (evento) {
     }
 
 })
-
-
-// ======================================================
-// CARRINHO
-// ======================================================
 
 
 function adicionarAoCarrinho(id) {
@@ -475,7 +435,6 @@ function adicionarAoCarrinho(id) {
         return
     }
 
-    // Prepara o caminho da imagem
     let caminhoImagem = produto.imagem
 
     if (
@@ -545,9 +504,6 @@ function preencherGeneros() {
 }
 
 
-
-/* BUSCA DE PRODUTOS */
-
 function buscarProdutos() {
     const termo = document
         .getElementById('campoBusca')
@@ -588,7 +544,6 @@ function buscarProdutos() {
 
 
 function mostrarListaFiltrada(lista) {
-    // Guarda a lista original para não perder os produtos
     const listaOriginal = produtosEncontrados
 
     produtosEncontrados = lista
@@ -607,9 +562,6 @@ document.getElementById('btnLimparBusca').addEventListener('click', () => {
     mostrarProdutos()
 })
 
-// ======================================================
-// IMPORTAR PRODUTOS
-// ======================================================
 
 const btnImportarProdutos = document.getElementById('btnImportarProdutos')
 
@@ -669,12 +621,6 @@ if (btnImportarProdutos) {
     })
 
 }
-
-
-// ======================================================
-// INICIAR
-// ======================================================
-
 
 
 carregarProdutos()

@@ -1,4 +1,3 @@
-
 body {
     font-family: Georgia, serif;
     background: #F7EAD0;
@@ -53,7 +52,7 @@ body {
     margin: 25px 0 15px;
 }
 
-.pagina-admin-usuario > p {
+.pagina-admin-usuario>p {
     text-align: center;
     line-height: 1.6;
     margin-bottom: 25px;

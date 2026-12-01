@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 
 async function listarProdutos() {
@@ -42,11 +41,10 @@ async function listarProdutos() {
 
                     <p>Categoria: ${produto.categoria?.nome || produto.categoria_id}</p>
 
-                    <p>Estoque: ${
-                        produto.estoque
-                            ? produto.estoque.quantidade
-                            : 'Não cadastrado'
-                    }</p>
+                    <p>Estoque: ${produto.estoque
+                    ? produto.estoque.quantidade
+                    : 'Não cadastrado'
+                }</p>
 
                     <p>${produto.descricao || ''}</p>
 

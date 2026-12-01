@@ -1,15 +1,3 @@
-// ======================================================
-// DETALHES DOS PRODUTOS
-// ======================================================
-//
-// Aqui ficam as descrições individuais dos álbuns.
-// A capa será buscada automaticamente pelo adicionarProdutos.js
-// usando o artista + álbum.
-//
-// Se um álbum não tiver uma descrição específica aqui,
-// o sistema gera uma descrição automática.
-//
-
 const descricoes = {
 
     // ==================================================
@@ -353,10 +341,6 @@ const descricoes = {
 };
 
 
-// ======================================================
-// FUNÇÃO PARA PEGAR A DESCRIÇÃO
-// ======================================================
-
 function obterDescricao(artista, album) {
 
     const chave = `${artista}|${album}`
@@ -365,8 +349,6 @@ function obterDescricao(artista, album) {
         return descricoes[chave]
     }
 
-    // Descrição automática caso algum produto ainda
-    // não tenha sido cadastrado acima.
     return `${album} é um trabalho de ${artista}, lançado em sua respectiva fase da carreira, reunindo características marcantes de sua sonoridade e identidade artística.`
 }
 
@@ -705,10 +687,6 @@ const capasManuais = {
 
 };
 
-
-// ======================================================
-// ALIASES PARA BUSCA DAS CAPAS
-// ======================================================
 
 const aliasesArtistas = {
     "Piny Floyd": "Pink Floyd",

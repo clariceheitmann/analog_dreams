@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 const token = localStorage.getItem('token')
 
@@ -13,8 +12,6 @@ if (!token) {
     window.location.href = '../../html/login.html'
 }
 
-
-// CARREGAR PRODUTOS
 
 async function carregarProdutos() {
 
@@ -42,8 +39,6 @@ async function carregarProdutos() {
 }
 
 
-// ADICIONAR PRODUTO
-
 document.getElementById('adicionar').addEventListener('click', () => {
 
     const produto_id = Number(produtoSelect.value)
@@ -70,8 +65,6 @@ document.getElementById('adicionar').addEventListener('click', () => {
 })
 
 
-// MOSTRAR PRODUTOS
-
 function mostrarItens() {
 
     listaItens.innerHTML = ''
@@ -93,8 +86,6 @@ function mostrarItens() {
 
 }
 
-
-// CADASTRAR PEDIDO
 
 document.getElementById('form_pedido').addEventListener('submit', async (e) => {
 

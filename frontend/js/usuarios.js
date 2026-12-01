@@ -1,4 +1,3 @@
-
 const codigo = document.getElementById('codigo')
 const nome = document.getElementById('nome')
 const btnBuscarCodigo = document.getElementById('btnBuscarCodigo')
@@ -9,15 +8,12 @@ const mensagem = document.getElementById('mensagem')
 
 const baseUrl = 'http://localhost:3000'
 
-// Recupera o token salvo durante o login
 const token = localStorage.getItem('token')
 
-// Mostra uma mensagem na página
 function mostrarMensagem(texto) {
     mensagem.textContent = texto
 }
 
-// Faz requisições protegidas ao backend
 async function requisicao(url) {
     if (!token) {
         mostrarMensagem('Faça login antes de acessar esta página.')
@@ -50,11 +46,9 @@ async function requisicao(url) {
     }
 }
 
-// Monta a tabela com os usuários recebidos
 function mostrarUsuarios(usuarios) {
     tabelaUsuarios.replaceChildren()
 
-    // A consulta por código retorna um objeto; a listagem retorna um array
     const lista = Array.isArray(usuarios) ? usuarios : [usuarios]
 
     if (lista.length === 0 || !lista[0]) {
@@ -81,7 +75,6 @@ function mostrarUsuarios(usuarios) {
         const btnExcluir = document.createElement('button')
         btnExcluir.textContent = 'Excluir'
 
-        // Guarda o código do usuário no botão
         btnExcluir.addEventListener('click', () => {
             excluirUsuario(usuario.id, usuario.nome)
         })
@@ -100,7 +93,6 @@ function mostrarUsuarios(usuarios) {
     })
 }
 
-// Lista todos os usuários (rota exclusiva para administradores)
 btnListar.addEventListener('click', async () => {
     const dados = await requisicao(`${baseUrl}/usuarios`)
 
@@ -109,7 +101,6 @@ btnListar.addEventListener('click', async () => {
     }
 })
 
-// Consulta um usuário pelo código
 btnBuscarCodigo.addEventListener('click', async () => {
     if (!codigo.value || Number(codigo.value) < 1) {
         mostrarMensagem('Digite um código válido.')
@@ -125,7 +116,6 @@ btnBuscarCodigo.addEventListener('click', async () => {
     }
 })
 
-// Consulta por nome (rota exclusiva para administradores)
 btnBuscarNome.addEventListener('click', async () => {
     if (!nome.value.trim()) {
         mostrarMensagem('Digite o nome do usuário.')
@@ -183,7 +173,6 @@ async function excluirUsuario(id, nome) {
 
         mostrarMensagem('Usuário excluído com sucesso!')
 
-        // Atualiza a tabela depois da exclusão
         btnListar.click()
 
     } catch (erro) {

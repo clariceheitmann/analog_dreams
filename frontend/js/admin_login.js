@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 const formulario = document.getElementById('formAdminLogin')
 
@@ -35,7 +34,6 @@ formulario.addEventListener('submit', async (event) => {
             return
         }
 
-        // Salva os dados do administrador
         localStorage.setItem('token', dados.token)
 
         localStorage.setItem(

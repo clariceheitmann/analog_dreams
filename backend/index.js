@@ -26,7 +26,6 @@ app.use(cors())
 
 const path = require('path')
 
-// Disponibiliza as capas dos álbuns
 app.use(
     '/imagens',
     express.static(
@@ -41,7 +40,6 @@ app.use(
 
 // USUÁRIOS
 app.post('/usuario', usuarioController.cadastrar)
-
 app.post('/admin/primeiro', usuarioController.cadastrarAdmin)
 
 
@@ -66,7 +64,6 @@ app.post('/login/admin', loginController.loginAdmin)
 // ROTAS PRIVADAS
 // =====================================================
 
-// IMPORTAR PRODUTOS
 app.post(
     '/produtos/importar',
     verificarToken,
@@ -95,17 +92,17 @@ app.post(
 )
 
 // USUÁRIOS
-// Somente administradores podem listar e pesquisar todos os usuários
 app.get('/usuarios', verificarToken, verificarAdmin, usuarioController.listar)
 app.get('/usuario/buscar/:nome', verificarToken, verificarAdmin, usuarioController.consultarPorNome)
 app.post('/admin/usuario', verificarToken, verificarAdmin, usuarioController.cadastrarAdmin)
 
-// Usuários autenticados podem acessar estas rotas,
-// mas o controller verificará se são donos da conta ou administradores
+
+// Usuários autenticados podem acessar estas rotas, mas o controller verificará se são donos da conta ou administradores
 app.get('/usuario/:id', verificarToken, usuarioController.consultarPorCod)
 app.put('/usuario/:id', verificarToken, usuarioController.atualizar)
 app.patch('/usuario/:id', verificarToken, usuarioController.atualizarParcial)
 app.delete('/usuario/:id', verificarToken, usuarioController.excluir)
+
 
 // PRODUTOS
 app.post('/produto', verificarToken, verificarAdmin, produtoController.cadastrar)
@@ -132,12 +129,14 @@ app.put('/itemPedido/:id', verificarToken, itemPedidoController.atualizar)
 app.patch('/itemPedido/:id', verificarToken, itemPedidoController.atualizar)
 app.delete('/itemPedido/:id', verificarToken, itemPedidoController.excluir)
 
+
 // ESTOQUE
 app.post('/estoque', verificarToken, verificarAdmin, estoqueController.cadastrar)
 app.get('/estoques', verificarToken, verificarAdmin, estoqueController.listar)
 app.get('/estoque/:id', verificarToken, verificarAdmin, estoqueController.consultarPorCod)
 app.put('/estoque/:id', verificarToken, verificarAdmin, estoqueController.atualizar)
 app.delete('/estoque/:id', verificarToken, verificarAdmin, estoqueController.excluir)
+
 
 // RELATÓRIOS
 app.get('/relatorios/vendas', verificarToken, verificarAdmin, relatorioController.vendas)
@@ -151,6 +150,7 @@ app.get('/entrega/:id', verificarToken, verificarAdmin, entregaController.consul
 app.put('/entrega/:id', verificarToken, verificarAdmin, entregaController.atualizar)
 app.patch('/entrega/:id', verificarToken, verificarAdmin, entregaController.atualizarParcial)
 app.delete('/entrega/:id', verificarToken, verificarAdmin, entregaController.excluir)
+
 
 //CATEGORIAS
 app.post('/categoria', verificarToken, verificarAdmin, categoriaController.cadastrar)

@@ -1,4 +1,3 @@
-
 const baseUrl = 'http://localhost:3000'
 const token = localStorage.getItem('token')
 
@@ -7,13 +6,11 @@ const btnBuscar = document.getElementById('btnBuscar')
 const listaItens = document.getElementById('listaItens')
 const mensagem = document.getElementById('mensagem')
 
-// Verifica o login
 if (!token) {
     alert('Faça login para continuar!')
     window.location.href = '../../html/login.html'
 } else {
 
-    // Consulta pelo código
     async function buscarItem() {
 
         if (!codigo.value) {
